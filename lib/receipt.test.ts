@@ -67,9 +67,7 @@ describe("generateReceiptHTML", () => {
   });
 
   it("escapes angle brackets in a crafted merchant address to prevent XSS", () => {
-    const html = generateReceiptHTML(
-      receipt({ event: event({ merchant: "<script>alert(1)</script>" }) }),
-    );
+    const html = generateReceiptHTML(receipt({ event: event({ merchant: "<script>alert(1)</script>" }) }));
     expect(html).not.toContain("<script>");
     expect(html).not.toContain("</script>");
     expect(html).toContain("&lt;script&gt;");

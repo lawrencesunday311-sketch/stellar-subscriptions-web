@@ -40,18 +40,13 @@ function arePropsEqual(prev: Props, next: Props): boolean {
 function SubscriptionCard({ sub }: Props) {
   const { network } = useWallet();
   const { sequence } = useLedger(network);
-  const { data: plan, error, loading: isLoading } = usePlan(
-    sub.planId !== 0 ? sub.planId : null,
-  );
+  const { data: plan, error, loading: isLoading } = usePlan(sub.planId !== 0 ? sub.planId : null);
 
   const currentLedger = sequence ?? 0;
   const overdue = isDueByLedger(sub, currentLedger);
 
   return (
-    <article
-      className="card space-y-4 p-5"
-      aria-labelledby={`sub-${sub.id}-heading`}
-    >
+    <article className="card space-y-4 p-5" aria-labelledby={`sub-${sub.id}-heading`}>
       {/* ── Header ──────────────────────────────────────────────────── */}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -68,11 +63,7 @@ function SubscriptionCard({ sub }: Props) {
           {sub.planId !== 0 && (
             <>
               {isLoading && (
-                <p
-                  className="text-xs text-muted"
-                  aria-busy="true"
-                  data-testid="plan-name-loading"
-                >
+                <p className="text-xs text-muted" aria-busy="true" data-testid="plan-name-loading">
                   Loading plan…
                 </p>
               )}
